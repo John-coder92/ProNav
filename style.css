@@ -1,0 +1,224 @@
+body{
+  margin:0;
+  font-family:Arial;
+  height:100vh;
+
+  background: linear-gradient(-45deg, #0f172a, #1e3a8a, #0ea5e9, #111827);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:10000;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:10px 12px;
+
+  background:rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+
+  border-bottom:1px solid rgba(255,255,255,0.1);
+
+  overflow-x:auto;
+}
+
+/* ALL BUTTONS (UBER STYLE) */
+.navbar button{
+  background:linear-gradient(135deg,#3b82f6,#06b6d4);
+  color:white;
+  border:none;
+
+  padding:8px 12px;
+  border-radius:10px;
+
+  cursor:pointer;
+  font-weight:bold;
+
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(59,130,246,0.5);
+}
+
+.navbar button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(59,130,246,0.9);
+}
+
+/* SEARCH BOX PRO */
+.search-box{
+  position:relative;
+  flex-shrink:0;
+  width:260px;
+}
+
+#search{
+  width:100%;
+  padding:9px 10px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+
+/* DROPDOWN (SUGGESTIONS) */
+#suggestions{
+  position:absolute;
+  top:42px;
+  left:0;
+  right:0;
+
+  background:white;
+  color:black;
+
+  max-height:220px;
+  overflow-y:auto;
+
+  border-radius:8px;
+  z-index:99999;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+#suggestions div{
+  padding:10px;
+  cursor:pointer;
+  border-bottom:1px solid #eee;
+}
+
+#suggestions div:hover{
+  background:#f3f4f6;
+}
+
+/* 🔥 DROPDOWN FIX (MAIN FIX) */
+#suggestions{
+  position:absolute;
+  background:white;
+  z-index:99999;
+  width:100%;
+  max-height:200px;
+  overflow:auto;
+}
+
+#suggestions div{
+  padding:10px;
+  cursor:pointer;
+  border-bottom:1px solid #eee;
+}
+
+#suggestions div:hover{
+  background:#f3f4f6;
+}
+
+/* INFO BAR */
+.info{
+  padding:6px;
+  font-size:13px;
+  background:#0f172a;
+  color:white;
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* MAP */
+#map{
+  flex:1;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:6px;
+  font-size:12px;
+  background:#111827;
+  color:white;
+}
+
+.navbar button:last-child{
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{
+    box-shadow:0 0 10px rgba(59,130,246,0.5);
+  }
+  50%{
+    box-shadow:0 0 25px rgba(59,130,246,1);
+  }
+  100%{
+    box-shadow:0 0 10px rgba(59,130,246,0.5);
+  }
+}
+
+html, body{
+  height:100%;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* NAVBAR stays fixed height */
+.navbar{
+  flex-shrink:0;
+}
+
+/* INFO BAR */
+.info{
+  flex-shrink:0;
+}
+
+/* 🔥 MAP FIX */
+#map{
+  flex:1;
+  min-height:300px;
+}
+
+/* 📱 MOBILE VIEW */
+@media (max-width: 768px){
+
+  /* NAVBAR STACKS NICELY */
+  .navbar{
+    flex-wrap:wrap;
+    gap:6px;
+    padding:8px;
+  }
+
+  /* BUTTONS SMALLER */
+  .navbar button{
+    padding:6px 8px;
+    font-size:12px;
+  }
+
+  /* SEARCH FULL WIDTH */
+  .search-box{
+    width:100%;
+    order:10; /* moves search to next line */
+  }
+
+  #search{
+    font-size:13px;
+    padding:8px;
+  }
+
+  /* INFO BAR SMALL TEXT */
+  .info{
+    font-size:11px;
+    gap:8px;
+  }
+
+  /* MAP STILL FULL SCREEN */
+  #map{
+    min-height:60vh;
+  }
+}

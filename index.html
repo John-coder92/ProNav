@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uber Pro Navigation System</title>
+
+<link rel="stylesheet" href="style.css"/>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"/>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div><h1><strong>ProNav®</strong></h1></div>
+  <button onclick="startTracking()">Driver Mode</button>
+  <button onclick="stopTracking()">Stop</button>
+  <button onclick="whereAmI()">Where I Am</button>
+  
+
+  <div class="search-box">
+    <input id="search" placeholder="Search Karachi..." oninput="searchPlaces()" />
+    <div id="suggestions"></div>
+  </div>
+
+  <button onclick="startNavigation()">Start Ride</button>
+</header>
+
+<section class="info">
+  <span>Lat: <b id="lat">-</b></span>
+  <span>Lng: <b id="lng">-</b></span>
+  <span>Status: <b id="status">Idle</b></span>
+</section>
+
+<div id="map"></div>
+
+<footer>
+  © 2026  Pro Navigation | Registered
+</footer>
+
+<!-- MAP LIBRARIES -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<!-- YOUR JS FILE (IMPORTANT LINK) -->
+<script src="script.js"></script>
+
+</body>
+</html>
